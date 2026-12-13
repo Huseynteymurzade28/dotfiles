@@ -1,0 +1,160 @@
+/**
+ * Duvar kağıdına tepki veren launcher.
+ * Renkler ve sol paneldeki görsel colors.rasi'den gelir; iNiR duvar kağıdı
+ * değişince o dosyayı yeniden üretir (~/.config/matugen/templates/rofi).
+ **/
+
+@import "colors.rasi"
+
+* {
+    font:             "Inter 11";
+    background-color: transparent;
+    text-color:       @fg;
+    margin:           0;
+    padding:          0;
+    spacing:          0;
+}
+
+window {
+    location:         center;
+    anchor:           center;
+    width:            800px;
+    height:           460px;
+    border:           1px solid;
+    border-color:     @outline;
+    border-radius:    20px;
+    background-color: @bg;
+}
+
+mainbox {
+    orientation: horizontal;
+    padding:     10px;
+    spacing:     14px;
+    children:    [ imagebox, listbox ];
+}
+
+/* ── Sol: duvar kağıdı + mod sekmeleri ────────────────────────── */
+imagebox {
+    expand:        false;
+    width:         280px;
+    padding:       14px;
+    border-radius: 14px;
+    orientation:   vertical;
+    children:      [ dummy, mode-switcher ];
+}
+
+dummy {
+    expand: true;
+}
+
+mode-switcher {
+    orientation: vertical;
+    expand:      false;
+    spacing:     6px;
+}
+
+button {
+    padding:          9px 14px;
+    border-radius:    10px;
+    background-color: rgba(0, 0, 0, 0.45);
+    text-color:       @fg-dim;
+    horizontal-align: 0;
+    cursor:           pointer;
+}
+
+button selected {
+    background-color: @accent;
+    text-color:       @on-accent;
+}
+
+/* ── Sağ: arama + liste ───────────────────────────────────────── */
+listbox {
+    padding:  6px 6px 6px 0;
+    spacing:  12px;
+    children: [ inputbar, message, listview ];
+}
+
+inputbar {
+    padding:          12px 14px;
+    spacing:          12px;
+    border-radius:    12px;
+    background-color: @bg-alt;
+    children:         [ textbox-search, entry ];
+}
+
+textbox-search {
+    str:            "󰍉";
+    expand:         false;
+    font:           "JetBrainsMono Nerd Font 13";
+    text-color:     @accent;
+    vertical-align: 0.5;
+}
+
+entry {
+    placeholder:       "Ara…";
+    placeholder-color: @fg-dim;
+    cursor:            text;
+    vertical-align:    0.5;
+}
+
+listview {
+    lines:        7;
+    columns:      1;
+    fixed-height: true;
+    dynamic:      true;
+    cycle:        true;
+    scrollbar:    false;
+    spacing:      2px;
+}
+
+element {
+    padding:       7px 12px;
+    spacing:       12px;
+    border-radius: 10px;
+    cursor:        pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+element normal.urgent,
+element alternate.urgent,
+element selected.urgent {
+    text-color: @urgent;
+}
+
+element normal.active,
+element alternate.active {
+    text-color: @accent;
+}
+
+element selected.normal,
+element selected.active {
+    background-color: @bg-high;
+    text-color:       @fg;
+}
+
+element-icon {
+    size:           28px;
+    vertical-align: 0.5;
+    cursor:         inherit;
+}
+
+element-text {
+    vertical-align: 0.5;
+    text-color:     inherit;
+    cursor:         inherit;
+}
+
+message {
+    padding:          10px 14px;
+    border-radius:    10px;
+    background-color: @bg-alt;
+}
+
+textbox {
+    text-color: @fg-dim;
+}

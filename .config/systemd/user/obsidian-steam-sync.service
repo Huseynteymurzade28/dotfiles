@@ -1,0 +1,6 @@
+[Unit]
+Description=Steam verisini Obsidian oyun notlarına yaz
+
+[Service]
+Type=oneshot
+ExecStart=%h/.local/bin/obsidian-steam-sync

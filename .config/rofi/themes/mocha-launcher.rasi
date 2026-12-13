@@ -1,0 +1,153 @@
+/**
+ * Catppuccin Mocha launcher — kitty ve niri focus ring ile aynı palet
+ * (mauve → lavender vurgu, yarı saydam base)
+ **/
+
+* {
+    base:       rgba(30, 30, 46, 0.88);
+    mantle:     rgba(24, 24, 37, 0.70);
+    crust:      #11111b;
+    surface0:   #313244;
+    surface1:   #45475a;
+    overlay0:   #6c7086;
+    subtext0:   #a6adc8;
+    text:       #cdd6f4;
+    mauve:      #cba6f7;
+    lavender:   #b4befe;
+    red:        #f38ba8;
+    mauve-soft: rgba(203, 166, 247, 0.16);
+
+    font:             "Inter 12";
+    background-color: transparent;
+    text-color:       @text;
+    margin:           0;
+    padding:          0;
+    spacing:          0;
+}
+
+window {
+    location:         center;
+    anchor:           center;
+    width:            640px;
+    border:           2px solid;
+    border-color:     @mauve;
+    border-radius:    16px;
+    background-color: @base;
+}
+
+mainbox {
+    padding:  16px;
+    spacing:  12px;
+    children: [ inputbar, message, listview, mode-switcher ];
+}
+
+/* ── Arama çubuğu ─────────────────────────────────────────────── */
+inputbar {
+    padding:          12px 16px;
+    spacing:          12px;
+    border-radius:    12px;
+    background-color: @mantle;
+    border:           1px solid;
+    border-color:     @surface0;
+    children:         [ icon-search, entry ];
+}
+
+icon-search {
+    expand:     false;
+    filename:   "search";
+    size:       20px;
+    vertical-align: 0.5;
+}
+
+entry {
+    placeholder:       "Ara…";
+    placeholder-color: @overlay0;
+    cursor:            text;
+    vertical-align:    0.5;
+}
+
+/* ── Liste ────────────────────────────────────────────────────── */
+listview {
+    lines:        7;
+    columns:      1;
+    fixed-height: true;
+    dynamic:      true;
+    cycle:        true;
+    scrollbar:    false;
+    spacing:      4px;
+}
+
+element {
+    padding:       8px 12px;
+    spacing:       14px;
+    border-radius: 10px;
+    border:        0 0 0 3px;
+    border-color:  transparent;
+    cursor:        pointer;
+}
+
+element normal.normal,
+element alternate.normal {
+    background-color: transparent;
+    text-color:       @text;
+}
+
+element normal.urgent,
+element alternate.urgent,
+element selected.urgent {
+    text-color: @red;
+}
+
+element normal.active,
+element alternate.active {
+    text-color: @lavender;
+}
+
+element selected.normal,
+element selected.active {
+    background-color: @mauve-soft;
+    border-color:     @mauve;
+    text-color:       @mauve;
+}
+
+element-icon {
+    size:           30px;
+    vertical-align: 0.5;
+    text-color:     inherit;
+    cursor:         inherit;
+}
+
+element-text {
+    vertical-align:   0.5;
+    text-color:       inherit;
+    highlight:        bold #b4befe;
+    cursor:           inherit;
+}
+
+/* ── Mesaj ve mod geçişi ──────────────────────────────────────── */
+message {
+    padding:          10px 14px;
+    border-radius:    10px;
+    background-color: @mantle;
+}
+
+textbox {
+    text-color: @subtext0;
+}
+
+mode-switcher {
+    spacing: 8px;
+}
+
+button {
+    padding:          8px;
+    border-radius:    10px;
+    background-color: @mantle;
+    text-color:       @overlay0;
+    cursor:           pointer;
+}
+
+button selected {
+    background-color: @mauve;
+    text-color:       @crust;
+}

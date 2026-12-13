@@ -1,0 +1,5 @@
+*.bak*
+*.old
+*.lock
+__pycache__/
+.gitconfig.local

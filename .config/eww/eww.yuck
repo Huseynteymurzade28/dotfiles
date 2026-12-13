@@ -1,0 +1,140 @@
+;; ───────────────────────────────────────────────
+;;  Kaze Tachinu — desktop widgets
+;;  Renkler wallpaper'dan gelir: scripts/theme.py → colors.scss
+;; ───────────────────────────────────────────────
+
+;; ── Data ────────────────────────────────────────
+(defpoll today :interval "30s" :initial '{"greet":"","day":"","date":""}'
+  "scripts/date.sh")
+
+;; To pin a city: "scripts/weather.py <City>"
+(defpoll weather :interval "15m"
+  :initial '{"icon":"󰖐","kind":"cloud","temp":"--","feels":"--","desc":"Loading…","city":"—","humidity":"--","wind":"--","hi":"--","lo":"--"}'
+  "scripts/weather.py")
+
+(defpoll quote :interval "10m" :initial '{"text":"","src":""}'
+  "scripts/quote.sh")
+
+(defpoll uptime :interval "60s" :initial "" "scripts/uptime.sh")
+
+(deflisten music
+  :initial '{"active":false,"status":"Stopped","title":"","artist":"","cover":""}'
+  "scripts/music.sh")
+
+;; Şarkı ilerlemesi, sadece bir şey çalarken sorgulanır
+(defpoll music_pos :interval "1s" :run-while {music.active}
+  :initial '{"perc":0,"pos":"0:00","len":"0:00"}'
+  "scripts/music-pos.sh")
+
+;; Wallpaper değişince colors.scss'i yeniden üretir (değeri kullanılmıyor)
+(deflisten wallwatch :initial "" "scripts/wallwatch.sh")
+
+(defvar user "user")
+
+;; ── Clock ───────────────────────────────────────
+(defwidget clock []
+  (box :class "clock" :orientation "v" :space-evenly false :halign "start"
+    (label :class "greet" :halign "start" :text "${today.greet}, ${user}")
+    (box :class "time" :space-evenly false :halign "start"
+      (label :class "hour" :text {formattime(EWW_TIME, "%H")})
+      (label :class "colon" :text ":")
+      (label :class "min" :text {formattime(EWW_TIME, "%M")}))
+    (box :class "date-row" :space-evenly false :spacing 10 :halign "start"
+      (label :class "day"  :text {today.day})
+      (label :class "dot"  :text "•")
+      (label :class "date" :text {today.date}))))
+
+;; Başlıklı kart: solda ikon + başlık, sağda isteğe bağlı küçük bilgi
+(defwidget card [title icon ?extra ?cls]
+  (box :class "card ${cls ?: ''}" :orientation "v" :space-evenly false
+    (box :class "card-head" :space-evenly false :spacing 8
+      (label :class "card-icon" :text icon)
+      (label :class "card-title" :halign "start" :hexpand true :text title)
+      (label :class "card-extra" :halign "end" :text {extra ?: ""}))
+    (children)))
+
+;; ── Weather ─────────────────────────────────────
+(defwidget chip [icon text]
+  (box :class "chip"
+    (box :space-evenly false :spacing 6 :halign "center"
+      (label :class "chip-icon" :text icon)
+      (label :class "chip-text" :text text))))
+
+(defwidget weather-card []
+  (card :title "WEATHER" :icon "󰖐" :extra "󰍎 ${weather.city}" :cls "weather ${weather.kind}"
+    (box :class "w-main" :space-evenly false :spacing 16
+      (label :class "w-icon" :valign "center" :text {weather.icon})
+      (box :orientation "v" :space-evenly false :valign "center" :hexpand true
+        (label :class "w-temp" :halign "start" :text "${weather.temp}°")
+        (label :class "w-desc" :halign "start" :limit-width 28 :text {weather.desc}))
+      (box :class "w-range" :orientation "v" :space-evenly false :valign "center"
+        (label :class "w-hi" :halign "end" :text "󰁝 ${weather.hi}°")
+        (label :class "w-lo" :halign "end" :text "󰁅 ${weather.lo}°")))
+    (box :class "chips" :space-evenly true :spacing 8
+      (chip :icon "󰔏" :text "${weather.feels}°")
+      (chip :icon "󰖎" :text "${weather.humidity}%")
+      (chip :icon "󰖝" :text "${weather.wind} km/h"))))
+
+;; ── System ──────────────────────────────────────
+(defwidget ring [value icon name cls]
+  (box :class "ring ${cls}" :orientation "v" :space-evenly false :spacing 6 :halign "center"
+    (circular-progress :class "r-prog" :value value :thickness 5 :start-at 75 :clockwise true
+                       :width 66 :height 66
+      (label :class "r-icon" :text icon))
+    (label :class "r-val"  :text "${round(value, 0)}%")
+    (label :class "r-name" :text name)))
+
+(defwidget stats-card []
+  (card :title "SYSTEM" :icon "󰻠" :extra "󰔟 ${uptime}"
+    (box :class "rings" :space-evenly true
+      (ring :value {EWW_CPU.avg}             :icon "󰍛" :name "cpu"  :cls "cpu")
+      (ring :value {EWW_RAM.used_mem_perc}   :icon "󰘚" :name "mem"  :cls "ram")
+      (ring :value {EWW_DISK["/"].used_perc} :icon "󰋊" :name "disk" :cls "disk")
+      (ring :value {EWW_BATTERY.BAT0.capacity}
+            :icon {EWW_BATTERY.BAT0.status == "Charging" ? "󰂄" : "󰁹"} :name "bat" :cls "bat"))))
+
+;; ── Music (only shown while a player is active) ─
+(defwidget music-card []
+  (card :title "NOW PLAYING" :icon "󰎆" :extra {music.status == "Playing" ? "󰐊 playing" : "󰏤 paused"}
+        :cls "music"
+    (box :space-evenly false :spacing 14
+      (box :class "cover" :style "background-image: url('${music.cover}');")
+      (box :orientation "v" :space-evenly false :valign "center" :hexpand true
+        (label :class "m-title"  :halign "start" :limit-width 28 :text {music.title})
+        (label :class "m-artist" :halign "start" :limit-width 32 :text {music.artist})
+        (box :class "m-controls" :space-evenly false :spacing 8 :halign "start"
+          (button :class "m-btn" :onclick "playerctl -p spotify,%any previous" "󰒮")
+          (button :class "m-btn play" :onclick "playerctl -p spotify,%any play-pause"
+            {music.status == "Playing" ? "󰏤" : "󰐊"})
+          (button :class "m-btn" :onclick "playerctl -p spotify,%any next" "󰒭"))))
+    (box :class "m-progress" :space-evenly false :spacing 10
+      (label :class "m-time" :text {music_pos.pos})
+      (progress :class "m-bar" :hexpand true :valign "center" :value {music_pos.perc})
+      (label :class "m-time" :text {music_pos.len}))))
+
+;; ── Quote ───────────────────────────────────────
+(defwidget quote-box []
+  (box :class "quote" :space-evenly false :spacing 12 :width 440
+    (box :class "q-bar")
+    (box :orientation "v" :space-evenly false :hexpand true
+      (label :class "q-text" :wrap true :xalign 0 :text {quote.text})
+      (label :class "q-src"  :halign "start" :text "— ${quote.src}"))))
+
+;; ── Window ──────────────────────────────────────
+(defwidget desk []
+  (box :class "desk" :orientation "v" :space-evenly false :spacing 14 :width 440
+    (label :visible false :text wallwatch)
+    (clock)
+    (weather-card)
+    (stats-card)
+    (box :visible {music.active} (music-card))
+    (quote-box)))
+
+(defwindow desk
+  :monitor 0
+  :geometry (geometry :x "44px" :y "74px" :anchor "top left")
+  :stacking "bottom"
+  :exclusive false
+  :focusable false
+  :wm-ignore true
+  (desk))

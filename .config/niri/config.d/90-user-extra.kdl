@@ -1,0 +1,144 @@
+// ─────────────────────────────────────────────────────────────────────────────
+// 90 — Your personal overrides
+// ─────────────────────────────────────────────────────────────────────────────
+//
+// This file is YOURS. iNiR updates will never overwrite it.
+// Put any custom configuration here: extra binds, per-app window rules,
+// output configuration, named workspaces, etc.
+//
+// Since Niri evaluates config top-to-bottom, settings here take effect
+// after all other config.d files. For window-rule properties, all matching
+// rules accumulate. For scalar values (like gaps), the last one wins.
+//
+// Examples:
+//
+//   // Named workspaces (sticky, always present)
+//   workspace "browser"
+//   workspace "code"
+//   workspace "music"
+//
+//   // Per-app workspace assignment
+//   window-rule {
+//       match app-id="firefox"
+//       open-on-workspace "browser"
+//   }
+//
+//   // Extra keybind
+//   binds {
+//       Mod+P { spawn "rofi" "-show" "drun"; }
+//   }
+//
+//   // Output config for your specific monitor
+//   output "DP-1" {
+//       mode "3440x1440@100.000"
+//       scale 1
+//       position x=0 y=0
+//   }
+// ─────────────────────────────────────────────────────────────────────────────
+
+// ── kişisel ────────────────────────────────────────────────────────────────────
+
+// Klavye: us + tr, Alt+Shift ile geçiş
+input {
+    keyboard {
+        xkb {
+            layout "us,tr"
+            options "grp:alt_shift_toggle"
+        }
+        // Basılı tutunca tekrar: 10-input'taki 250ms/50 hız çok seriydi
+        repeat-delay 330
+        repeat-rate 38
+    }
+    touchpad {
+        dwt
+    }
+    // Mouse tekerleği: varsayılan 1.0 yavaş geliyordu
+    mouse {
+        scroll-factor 1.5
+    }
+}
+
+// Laptop ekranı: refresh verilmezse niri en yüksek hızı seçer (180Hz)
+output "eDP-1" {
+    mode "1920x1200"
+    scale 1
+}
+
+// Catppuccin Mocha: mauve → lavender gradient focus ring
+layout {
+    gaps 10
+    focus-ring {
+        on
+        width 2
+        active-gradient from="#cba6f7" to="#b4befe" angle=45
+        inactive-color "#45475a"
+    }
+    shadow {
+        softness 24
+        spread 4
+        offset x=0 y=4
+        color "#11111b88"
+    }
+}
+
+window-rule {
+    geometry-corner-radius 12
+}
+
+// Oyunlar köşesiz kalsın (direct scanout için), 30-window-rules'taki kuralın üstüne
+window-rule {
+    match app-id=r#"^(gamescope|steam_app_[0-9]+|wine|wine64)$"#
+    geometry-corner-radius 0
+    clip-to-geometry false
+    opacity 1.0
+}
+
+// Odakta olmayan pencerelerin hafif solukluğu kitty saydamlığıyla birleşince
+// fazla oluyor; terminali hariç tut
+window-rule {
+    match app-id="kitty" is-active=false
+    opacity 1.0
+}
+
+window-rule {
+    match app-id="pavucontrol"
+    match app-id="org.pulseaudio.pavucontrol"
+    match app-id="nm-connection-editor"
+    match app-id="blueman-manager"
+    open-floating true
+}
+
+// Sabit 4 workspace: isimli workspace'ler boş olsalar bile silinmez
+workspace "1"
+workspace "2"
+workspace "3"
+workspace "4"
+
+// Kitty: saydam arka planın arkasını bulanıklaştır (kitty'nin kendi
+// background_blur'u niri'de çalışmıyor, blur'u compositor yapıyor)
+window-rule {
+    match app-id="kitty"
+    // niri odaklı pencerenin arkasını focus-ring rengiyle dolduruyor;
+    // kapatılmazsa seçiliyken saydamlık ve blur görünmüyor
+    draw-border-with-background false
+    background-effect {
+        blur true
+        xray false
+    }
+}
+
+// Uygulama başlatıcı: iNiR overview yerine rofi (tekrar basınca kapanır)
+// iNiR overview'u Mod+Shift+Space'te duruyor
+binds {
+    Mod+Space repeat=false { spawn "sh" "-c" "pkill -x rofi || rofi -show drun"; }
+    Mod+Shift+Space repeat=false { spawn "inir" "overview" "toggle"; }
+}
+
+// Tarayıcılar: hep geniş (maximize-column) açılsın, köşeler yuvarlak kalsın.
+// Tarayıcı son oturumda "maximize" durumunu hatırlayıp kenardan kenara
+// açılınca niri köşeleri (fullscreen'deki gibi) keskin çiziyordu.
+window-rule {
+    match app-id=r#"^(zen|firefox|chromium|google-chrome|brave-browser)$"#
+    open-maximized true
+    open-maximized-to-edges false
+}

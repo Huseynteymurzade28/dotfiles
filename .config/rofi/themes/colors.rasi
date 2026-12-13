@@ -1,0 +1,23 @@
+/* iNiR duvar kağıdı renklerinden otomatik üretilir — elle düzenleme */
+* {
+    bg:             rgba(17, 19, 24, 0.90);
+    bg-alt:         #171A1F;
+    bg-high:        #1C2026;
+    fg:             #E2E5EF;
+    fg-dim:         #A8ABB4;
+    outline:        #444850;
+    accent:         #B2C8ED;
+    on-accent:      #2C415F;
+    sel:            #323C4C;
+    on-sel:         #B5C0D4;
+    hl:             #CEBFEF;
+    urgent:         #FA746F;
+}
+
+imagebox {
+    background-image: url("~/Pictures/Wallpapers/wallhaven-w55m8x.jpg", height);
+}
+
+element-text {
+    highlight: bold #B2C8ED;
+}

@@ -1,0 +1,114 @@
+{
+  // catppuccin mocha — cozy fetch
+  // inir:primary  <- bu satiri silme: iNiR bu dosyayi kendi config'iyle degistirmesin diye
+  "logo": {
+    "source": "arch2",
+    "color": {
+      "1": "38;2;137;180;250",
+      "2": "38;2;137;180;250",
+    },
+    "padding": {
+      "top": 0,
+      "left": 2,
+      "right": 4,
+    },
+  },
+
+  "display": {
+    "separator": "  ",
+    "color": {
+      "separator": "38;2;108;112;134",
+    },
+  },
+
+  "modules": [
+    "break",
+    {
+      "type": "title",
+      "color": {
+        "user": "38;2;203;166;247",
+        "at": "38;2;108;112;134",
+        "host": "38;2;180;190;254",
+      },
+    },
+    {
+      "type": "custom",
+      "format": "  ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌",
+      "outputColor": "38;2;88;91;112",
+    },
+    "break",
+
+    // ── system ─────────────────────────────
+    {
+      "type": "os",
+      "key": "  ╭ 󰣇  os     ",
+      "keyColor": "38;2;166;227;161",
+    },
+    {
+      "type": "kernel",
+      "key": "  ├ 󰌢  kernel ",
+      "keyColor": "38;2;166;227;161",
+    },
+    {
+      "type": "packages",
+      "key": "  ╰ 󰏗  pkgs   ",
+      "keyColor": "38;2;166;227;161",
+    },
+    "break",
+
+    // ── environment ────────────────────────
+    {
+      "type": "wm",
+      "key": "  ╭   wm     ",
+      "keyColor": "38;2;245;194;231",
+    },
+    {
+      "type": "shell",
+      "key": "  ├   shell  ",
+      "keyColor": "38;2;245;194;231",
+    },
+    {
+      "type": "terminal",
+      "key": "  ╰   term   ",
+      "keyColor": "38;2;245;194;231",
+    },
+    "break",
+
+    // ── hardware ───────────────────────────
+    {
+      "type": "cpu",
+      "key": "  ╭ 󰍛  cpu   ",
+      "keyColor": "38;2;137;180;250",
+      "showPeCoresCount": false,
+      "format": "{name}",
+    },
+    {
+      "type": "gpu",
+      "key": "  ├ 󰿵  gpu   ",
+      "keyColor": "38;2;137;180;250",
+      "format": "{name}",
+    },
+    {
+      "type": "memory",
+      "key": "  ╰ 󰘚  mem   ",
+      "keyColor": "38;2;137;180;250",
+    },
+    "break",
+
+    // ── uptime ─────────────────────────────
+    {
+      "type": "uptime",
+      "key": "    󰔚  up    ",
+      "keyColor": "38;2;250;179;135",
+    },
+    "break",
+
+    // ── palette ────────────────────────────
+    {
+      "type": "colors",
+      "paddingLeft": 3,
+      "symbol": "circle",
+    },
+    "break",
+  ],
+}

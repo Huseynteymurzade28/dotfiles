@@ -1,0 +1,202 @@
+// Renkler wallpaper'dan otomatik üretilir (scripts/theme.py → colors.scss):
+// $base/$surface*/$text…  koyu zemin ve yazı tonları (wallpaper'ın baskın tonunda)
+// $accent…$accent4         wallpaper'daki en canlı, birbirinden farklı renkler
+// $cloud, $warm, $shade    açık bulut beyazı, sıcak vurgu, gölge
+@import "colors";
+$font: "JetBrainsMono Nerd Font", monospace;
+$shadow: 0 1px 2px rgba($shade, 0.7), 0 2px 10px rgba($shade, 0.5);
+$radius: 18px;
+
+* {
+  all: unset;
+}
+
+window {
+  background: transparent;
+}
+
+.desk {
+  font-family: $font;
+  font-size: 13px;
+  color: $text;
+  padding: 12px;   // kart gölgeleri pencere kenarında kesilmesin
+}
+
+// ── Clock: floating over the clouds ──
+.clock {
+  margin-left: 4px;
+  margin-bottom: 6px;
+
+  .greet {
+    font-size: 16px;
+    font-style: italic;
+    color: $cloud;
+    text-shadow: $shadow;
+  }
+  .time {
+    font-size: 96px;
+    color: $cloud;
+    margin-top: -10px;
+    margin-bottom: -12px;
+    text-shadow: 0 2px 4px rgba($shade, 0.45), 0 4px 22px rgba($shade, 0.5);
+
+    .hour  { font-weight: 800; }
+    .colon { font-weight: 200; color: $warm; margin: 0 2px; }
+    .min   { font-weight: 200; }
+  }
+  .date-row {
+    font-size: 15px;
+    text-shadow: $shadow;
+    .day  { color: $cloud; font-weight: 700; }
+    .dot  { color: $warm; }
+    .date { color: $cloud; }
+  }
+}
+
+// ── Cards: soft glass panels ──
+.card {
+  background-image: linear-gradient(160deg, rgba($surface0, 0.95), rgba($base, 0.95));
+  border: 1px solid rgba($cloud, 0.08);
+  border-radius: $radius;
+  padding: 14px 16px 16px 16px;
+  box-shadow: 0 4px 12px rgba($shade, 0.35);
+
+  .card-head { margin-bottom: 12px; }
+  .card-icon {
+    font-size: 13px;
+    min-width: 24px;
+    min-height: 24px;
+    border-radius: 8px;
+    color: $accent;
+    background-color: rgba($accent, 0.14);
+  }
+  .card-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: $subtext;
+  }
+  .card-extra {
+    font-size: 11px;
+    color: $overlay;
+  }
+}
+
+// ── Weather ──
+.weather {
+  .w-icon {
+    font-size: 34px;
+    min-width: 64px;
+    min-height: 64px;
+    border-radius: 50%;
+    color: $text;
+    background-color: rgba($text, 0.08);
+  }
+  &.sun   .w-icon { color: $warm;    background-color: rgba($warm, 0.14); }
+  &.rain  .w-icon { color: $accent;  background-color: rgba($accent, 0.14); }
+  &.storm .w-icon { color: $accent3; background-color: rgba($accent3, 0.14); }
+  &.snow  .w-icon { color: #ffffff;  background-color: rgba(#ffffff, 0.12); }
+
+  .w-temp { font-size: 34px; font-weight: 800; color: $cloud; }
+  .w-desc { color: $subtext; font-style: italic; }
+
+  .w-range { font-size: 12px; font-weight: 700; }
+  .w-hi { color: $warm; margin-bottom: 4px; }
+  .w-lo { color: $accent; }
+
+  .chips { margin-top: 14px; }
+  .chip {
+    padding: 6px 0;
+    border-radius: 10px;
+    background-color: rgba($surface1, 0.55);
+    font-size: 12px;
+  }
+  .chip-icon { color: $accent2; }
+  .chip-text { color: $text; }
+}
+
+// ── System rings ──
+.ring {
+  .r-prog {
+    background-color: rgba($surface1, 0.6);   // halka zemini
+  }
+  .r-icon { font-size: 20px; }
+  .r-val  { font-size: 14px; font-weight: 700; color: $text; }
+  .r-name { font-size: 10px; letter-spacing: 1px; color: $overlay; margin-top: -4px; }
+
+  &.cpu  { .r-prog, .r-icon { color: $accent;  } }
+  &.ram  { .r-prog, .r-icon { color: $accent2; } }
+  &.disk { .r-prog, .r-icon { color: $accent3; } }
+  &.bat  { .r-prog, .r-icon { color: $accent4; } }
+}
+
+// ── Music ──
+.music {
+  .cover {
+    min-width: 80px;
+    min-height: 80px;
+    border-radius: 14px;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 3px 10px rgba($shade, 0.5);
+  }
+  .m-title  { font-size: 14px; font-weight: 700; color: $cloud; }
+  .m-artist { font-size: 12px; color: $subtext; margin: 2px 0 10px 0; }
+
+  .m-btn {
+    font-size: 15px;
+    min-width: 32px;
+    min-height: 32px;
+    border-radius: 50%;
+    color: $text;
+    background-color: rgba($surface1, 0.6);
+
+    &:hover { background-color: $surface1; color: $cloud; }
+
+    &.play {
+      min-width: 38px;
+      color: $base;
+      border-radius: 19px;
+      background-color: $accent;
+      &:hover { background-color: lighten($accent, 8%); }
+    }
+  }
+
+  .m-progress { margin-top: 12px; }
+  .m-time { font-size: 10px; color: $overlay; }
+  .m-bar {
+    trough {
+      min-height: 4px;
+      border-radius: 2px;
+      background-color: rgba($surface1, 0.6);
+    }
+    progress {
+      min-height: 4px;
+      border-radius: 2px;
+      background-image: linear-gradient(90deg, $accent, $accent2);
+    }
+  }
+}
+
+// ── Quote: floating, with a soft accent bar ──
+.quote {
+  margin: 4px 0 0 4px;
+
+  .q-bar {
+    min-width: 3px;
+    border-radius: 2px;
+    background-image: linear-gradient(180deg, $warm, rgba($warm, 0.1));
+  }
+  .q-text {
+    font-size: 15px;
+    font-style: italic;
+    color: $cloud;
+    text-shadow: $shadow;
+  }
+  .q-src {
+    font-size: 12px;
+    font-weight: 700;
+    color: $warm;
+    margin-top: 6px;
+    text-shadow: $shadow;
+  }
+}
