@@ -1,40 +1,40 @@
 # dotfiles
 
-Arch Linux + [niri](https://github.com/YaLTeR/niri) + iNiR (quickshell) masaüstü ayarlarım.
+My Arch Linux + [niri](https://github.com/YaLTeR/niri) + iNiR (quickshell) desktop setup.
 
 | | |
 |---|---|
 | **Compositor** | niri (`.config/niri`) |
 | **Shell/bar** | iNiR (`.config/inir/config.json`) |
-| **Masaüstü widget'ları** | eww (`.config/eww`) |
+| **Desktop widgets** | eww (`.config/eww`) |
 | **Terminal** | kitty, foot |
-| **Kabuk** | fish (+ bash/zsh), starship |
-| **Başlatıcı** | rofi |
-| **Renkler** | matugen (Material You, wallpaper'dan) |
-| **Diğer** | btop, cava, fastfetch, yazi, zed, GTK/Qt temaları |
+| **Shell** | fish (+ bash/zsh), starship |
+| **Launcher** | rofi |
+| **Colors** | matugen (Material You, generated from the wallpaper) |
+| **Other** | btop, cava, fastfetch, yazi, zed, GTK/Qt themes |
 
-## Kurulum
+## Installation
 
 ```sh
 git clone https://github.com/Huseynteymurzade28/dotfiles ~/dotfiles
 cd ~/dotfiles
-./install.sh                      # hepsi
-./install.sh .config/niri .config/kitty   # ya da sadece istediklerin
+./install.sh                      # everything
+./install.sh .config/niri .config/kitty   # or only the ones you want
 ```
 
-`install.sh` üzerine yazdığı dosyaların yedeğini `~/.dotfiles-backup/` altına alır.
+`install.sh` backs up any files it overwrites to `~/.dotfiles-backup/`.
 
-Notlar:
-- Git kimliği repoda yok; `~/.gitconfig.local` içine `[user]` bölümünü kendin ekle.
-- Hava durumu konumu boş bırakıldı; iNiR ayarlarından ya da `eww.yuck` içinden şehrini gir.
-- Wallpaper yolları senin sistemine göre değişmeli.
+Notes:
+- Git identity is not in the repo; add your own `[user]` section to `~/.gitconfig.local`.
+- The weather location is left empty; set your city in the iNiR settings or in `eww.yuck`.
+- Wallpaper paths need to be adjusted for your system.
 
-## Güncelleme (kendim için)
+## Updating (for myself)
 
 ```sh
-./sync.sh && git add -A && git commit -m "güncelleme" && git push
+./sync.sh && git add -A && git commit -m "update" && git push
 ```
 
-`sync.sh` dosyaları `$HOME`'dan kopyalar, kişisel verileri (şifreler, konum, e-posta, özel sunucular) maskeler
-ve repo dışındaki `~/.config/dotfiles-private-patterns` listesine göre sızıntı kontrolü yapar;
-bir şey bulursa hata verir.
+`sync.sh` copies the files from `$HOME`, masks personal data (passwords, location, email, private servers),
+and runs a leak check against the `~/.config/dotfiles-private-patterns` list kept outside the repo;
+it exits with an error if anything is found.
